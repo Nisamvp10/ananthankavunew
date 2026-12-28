@@ -43,11 +43,21 @@
     background.fillStyle = shade;
     background.fillRect(0,0,w,h);
     const mask = surface();
-    mask.lineWidth = 38;
+    // Feather once using ordinary canvas strokes, including on mobile browsers
+    // that silently ignore CanvasRenderingContext2D.filter. Each narrower stroke
+    // raises the accumulated alpha to the next point on a smooth falloff.
     mask.lineJoin = 'round';
-    mask.filter = 'blur(8px)';
+    let opacity = 0;
+    for (let radius = 38; radius >= 3; radius--) {
+      const u = (39 - radius) / 36;
+      const target = u*u*(3-2*u);
+      mask.globalAlpha = (target-opacity)/(1-opacity);
+      mask.lineWidth = radius*2;
+      mask.stroke(outline);
+      opacity = target;
+    }
+    mask.globalAlpha = 1;
     mask.fill(outline);
-    mask.stroke(outline);
     background.globalCompositeOperation = 'destination-in';
     background.drawImage(mask.canvas,0,0);
     plate.drawImage(background.canvas,0,0);

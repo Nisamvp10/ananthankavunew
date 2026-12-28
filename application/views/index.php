@@ -1,5 +1,5 @@
 <?php $isHome=true; include 'header.php'; ?>
-<script defer src="<?=$root?>assets/cobra.js"></script>
+<script defer src="<?=$root?>assets/cobra.js?v=2"></script>
 <section class="hero">
 <div class="grove" aria-hidden="true"><canvas width="440" height="570"></canvas></div>
 <?php include 'petals.php'; ?>
