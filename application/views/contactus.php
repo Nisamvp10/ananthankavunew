@@ -3,11 +3,11 @@
 <div>
 <div class="eyebrow">24-hour helpline</div>
 <h2>Contact the Temple</h2>
-<p>Ananthankavu Naga Lakshmi Temple<br>Vazhoor P.O., Kodungoor, Kottayam<br>Kerala 686504</p>
+<p><?=$siteName?><br><?=nl2br($site['address'])?></p>
 <p>We welcome enquiries in Malayalam, English, Hindi, Tamil and Kannada.</p>
-<a class="gold" href="tel:+919847245103">+91 98472 45103</a>
-<a class="outline" href="https://wa.me/919847245103"><img width="22" src="<?=$root?>images/whatsapp.png" alt=""> WhatsApp</a>
-<p><a href="mailto:drdileepkumarkp@gmail.com">drdileepkumarkp@gmail.com</a></p>
+<a class="gold" href="tel:<?=$call?>"><?=$site['phone']?></a>
+<?php if($wa): ?><a class="outline" href="https://wa.me/<?=$wa?>"><img width="22" src="<?=$root?>images/whatsapp.png" alt=""> WhatsApp</a><?php endif ?>
+<p><a href="mailto:<?=$site['email']?>"><?=$site['email']?></a></p>
 <p>For a free horoscope consultation, include your date, time and place of birth. The temple can advise on offerings based on your Kundali (Graha Sthithi).</p>
 <a class="outline" href="https://www.google.com/maps/search/?api=1&amp;query=Ananthankavu+Nagalakshmi+Temple+Kodungoor">Get directions ↗</a>
 <img class="contact-symbol" src="<?=$root?>images/ombg1.png" alt="Om">

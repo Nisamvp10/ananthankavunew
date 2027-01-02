@@ -1,0 +1,37 @@
+/* npm exec --yes --package=tailwindcss@3.4.17 -- tailwindcss -c tailwind.admin.cjs -i assets/admin.src.css -o assets/admin-tailwind.css --minify */
+@tailwind utilities;
+.workspace {
+  @apply tw-grid tw-grid-cols-[250px_minmax(0,1fr)] tw-gap-[14px] tw-p-[16px];
+}
+.workspace aside {
+  @apply tw-sticky tw-top-[16px] tw-flex tw-flex-col tw-gap-[16px] tw-overflow-y-auto tw-p-[12px];
+  height:calc(100dvh - 32px);
+}
+.workspace .brand-link { @apply tw-shrink-0 tw-py-[6px] tw-gap-[12px]; }
+.workspace aside nav { @apply tw-my-auto tw-gap-[4px]; }
+.workspace aside .admin-link {
+  @apply tw-flex tw-shrink-0 tw-items-center tw-gap-[11px] tw-rounded-[12px] tw-p-[8px] tw-whitespace-nowrap tw-font-medium tw-transition-colors;
+}
+.workspace aside .admin-link i {
+  @apply tw-grid tw-h-[39px] tw-w-[39px] tw-place-items-center tw-rounded-full tw-bg-white tw-text-[16px];
+  box-shadow:var(--shadow);
+}
+.workspace aside .admin-link:hover,.workspace aside .admin-link:focus-visible {
+  @apply tw-bg-[#e5e7eb] tw-text-slate-900;
+}
+.workspace aside .admin-link[aria-current] {
+  @apply tw-bg-[#e1ebff] tw-text-blue-800;
+}
+.workspace aside .admin-link[aria-current] i { @apply tw-bg-blue-600 tw-text-white; }
+@media (max-width:1000px) {
+  .workspace { @apply tw-block tw-p-[9px]; }
+  .workspace aside { @apply tw-static tw-mb-[10px] tw-h-auto tw-gap-[6px] tw-p-[8px]; }
+  .workspace aside nav { @apply tw-flex-row tw-overflow-x-auto tw-pb-[4px]; }
+  .workspace aside .admin-link { @apply tw-p-[5px] tw-gap-[7px]; }
+  .workspace aside .admin-link i { @apply tw-h-[32px] tw-w-[32px]; }
+  .workspace aside .exit { @apply tw-absolute tw-right-[20px] tw-top-[24px]; }
+  .workspace .brand-link { @apply tw-self-start; }
+}
+@media(max-width:380px){
+  .workspace aside .exit i {display:none}
+}

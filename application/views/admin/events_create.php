@@ -53,7 +53,7 @@
             <!-- form start -->
             <form role="form" action="<?=base_url().'admin/events/events_insert'?>" enctype="multipart/form-data"  method="post" id="slider">
               <div class="box-body">
-               <input type="hidden" name="id" value="<?=$id?>">
+               <input type="hidden" name="token" value="<?=panel_token()?>"><input type="hidden" name="id" value="<?=$id?>">
                 <input type="hidden" name="path" value="<?=$path?>">
                 <div class="form-group">
                   <label for="exampleInputFile">File input</label>

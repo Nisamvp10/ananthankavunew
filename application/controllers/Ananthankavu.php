@@ -12,6 +12,8 @@ class Ananthankavu extends CI_Controller {
         $this->load->model('Common_model');
         $this->load->model('Upload_image_model');
         $this->load->helper('captcha');
+        $this->load->model('Site_settings','publicSettings');
+        $this->load->vars(['site'=>html_escape($this->publicSettings->values())]);
 	}
 
 	public function index()
@@ -21,6 +23,8 @@ class Ananthankavu extends CI_Controller {
 		$result['news'] = $this->Common_model->getAlldata('scroll','*');
 
 		$this->load->model('Temple_video_model','videosModel');
+        $this->load->model('Panel_model','panel');
+        $result['features']=$this->panel->features();
         $result['films']=$this->videosModel->cards();
         $this->load->view('index',$result);
 	}
@@ -58,65 +62,61 @@ class Ananthankavu extends CI_Controller {
 	}
 	public function booking_detail(){
 
-		$this->form_validation->set_rules('name','name','required');
-		//$this->form_validation->set_rules('email','email','required');
-		//$this->form_validation->set_rules('age','age','required');
-		//$this->form_validation->set_rules('star','star','required');
-		//$this->form_validation->set_rules('date','date','required');
-		//$this->form_validation->set_rules('country','country','required');
-		//$this->form_validation->set_rules('phone','phone','required');
-		//$this->form_validation->set_rules('message','message','required');
-		//$this->form_validation->set_rules('name','Name','required');
-		
-		
-		//exit();
-
-		if($this->form_validation->run() == true){
-		    $userCaptcha = $this->input->post('captcha');
-            $savedCaptcha = $this->session->userdata('captcha_word');
-            
-            if (strtolower($userCaptcha) == strtolower($savedCaptcha)) {
-                $imagePath['data'] = $this->Upload_image_model->image_uploader();
-
-			$path = $imagePath['data']['file_name'];
-
-			$data = array(
-
-      				'customer_name'		=>	$this->input->post('name'),
-      				'email'				    =>	$this->input->post('email'),
-      				'age'				      =>	$this->input->post('age'),
-      				'star'				    =>	$this->input->post('star'),
-      				'date'				    =>	$this->input->post('date'),
-      				'country'			    =>	$this->input->post('country'),
-      				'ph'				      =>	$this->input->post('phone'),
-      				'pooja'				    =>	$this->input->post('pooja'),
-      				'address'				  =>	$this->input->post('address'),
-      				'path'				    =>	$path,
-      				'message'         =>  $this->input->post('message'),
-
-						);
-
-			$id = $this->Common_model->insertData('booking_details',$data);
-
-			if($id){
-
-
-			    $name    =  $this->input->post('name');
-                $email   =  $this->input->post('email');
-                $age     =  $this->input->post('age');
-                $date    =  $this->input->post('date');
-                $country =  $this->input->post('country');
-                $pooja   =  $this->input->post('pooja');
-                $phone   =  $this->input->post('phone');
-                $message =  $this->input->post('message');
-                $address =	$this->input->post('address');
-
-                    $config = Array(
-
-                      'mailtype' => 'html',
-                      'charset' => 'iso-8859-1',
-                      'wordwrap' => TRUE
-                    );
+        $booking = [];
+        foreach (['name','email','age','star','phone','country','pooja','date','address','message'] as $field) {
+            $value = $this->input->post($field);
+            $booking[$field] = is_string($value) ? trim($value) : '';
+        }
+        if ($booking['pooja'] === '__custom') {
+            $custom = $this->input->post('custom_pooja');
+            $booking['pooja'] = is_string($custom) ? trim($custom) : '';
+        }
+        $retry = function($message) use ($booking) {
+            $this->session->set_flashdata('booking_retry', $booking);
+            if (!empty($_FILES['file']['name'])) $message .= ' Please select the receipt again.';
+            $this->session->set_flashdata('xmsg', $message);
+            redirect('booking#book');
+        };
+        if ($booking['name'] === '' || $booking['pooja'] === '') {
+            $retry('Please enter your name and choose a pooja.');
+        }
+        if (!filter_var($booking['email'], FILTER_VALIDATE_EMAIL)) {
+            $retry('Please enter a valid email address.');
+        }
+        $captcha = $this->input->post('captcha');
+        $saved = $this->session->userdata('captcha_word');
+        if (!is_string($saved) || $saved === '' || !is_string($captcha) || strcasecmp(trim($captcha), $saved) !== 0) {
+            $retry('Please enter the new captcha. Your details are still here.');
+        }
+        $this->session->unset_userdata('captcha_word');
+        $path = '';
+        if (isset($_FILES['file']) && $_FILES['file']['error'] !== UPLOAD_ERR_NO_FILE) {
+            $receipt = $this->Upload_image_model->image_uploader();
+            if (empty($receipt['file_name'])) $retry('Receipt upload failed. Use JPG, PNG or GIF.');
+            $path = $receipt['file_name'];
+        }
+        $data = $booking;
+        $data['customer_name'] = $booking['name'];
+        $data['ph'] = $booking['phone'];
+        unset($data['name'], $data['phone']);
+        $data['path'] = $path;
+        $data['receipt'] = '';
+        $data['status'] = 0;
+        $id = $this->Common_model->insertData('booking_details',$data);
+        if ($id) {
+            $safe = array_map(static function($value) {
+                return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            }, $booking);
+            $name = $safe['name'];
+            $email = $safe['email'];
+            $age = $safe['age'];
+            $date = $safe['date'];
+            $country = $safe['country'];
+            $pooja = $safe['pooja'];
+            $phone = $safe['phone'];
+            $message = $safe['message'];
+            $address = $safe['address'];
+            $config = ['mailtype'=>'html','charset'=>'utf-8'];
 
                     $message = '
                     <!DOCTYPE html>
@@ -262,46 +262,25 @@ class Ananthankavu extends CI_Controller {
                         $dir = getcwd();
                           $this->load->library('email', $config);
                           $this->email->set_newline("\r\n");
-                          $this->email->from($email);
+                          $this->email->from($booking['email']);
                           $this->email->to('kumardileep703@gmail.com');
-                          $this->email->subject('test');
+                          $this->email->subject('Ananthankavu pooja booking request');
                           $this->email->message($message);
-                            $this->email->attach($dir."/uploads/".$path);
-                          if($this->email->send())
-                         {
-
-            				$this->session->set_flashdata('xmsg','message Sending Success');
-            				redirect('booking');
-                         }
-                         else
-                        {
-                         //show_error($this->email->print_debugger());
-
-				                $this->session->set_flashdata('xmsg','message message Sending Success');
-				                redirect('booking');
-                        }
-
-
-			}else{
-				$this->session->set_flashdata('xmsg','message Sending failed');
-				redirect('booking');
-			}
-                
-            }else{
-                $this->session->set_flashdata('xmsg','Captcha did not match!');
-                redirect('booking');
-            }
-		}
-		else{
-			$this->session->set_flashdata('xmsg','Validation Failed');
-				redirect('booking');
-		}
-	}
-	public function contactus(){
+                            if ($path !== '') $this->email->attach($dir."/uploads/".$path);
+            $sent = $this->email->send();
+            $this->session->set_flashdata('xmsg', $sent
+                ? 'Booking request received. The temple will confirm availability.'
+                : 'Request saved, but email delivery failed. Please call the temple instead of submitting again.');
+            redirect('booking#book');
+        }
+        $retry('Unable to save your booking. Please try again.');
+    }
+    public function contactus(){
 		$this->load->view('contactus');
 	}
 	public function administration(){
-	    $this->load->view('administration');
+	    $this->load->model('Board_model','board');
+        $this->load->view('administration',['members'=>$this->board->members()]);
 	}
 
 	public function send_mail(){

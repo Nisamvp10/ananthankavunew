@@ -11,7 +11,7 @@
 <h2>Visiting on Ayilyam</h2>
 <p>Devotees of all faiths are welcome on Ayilyam (Ashlesha), the one day each month the temple opens. Horoscope Dosha Parihara poojas are held from 10 am to 1.30 pm. Please confirm timings with the temple before travelling.</p>
 <p>Devotees in India and abroad can book online. Please contact the temple to arrange delivery of prasadam by post.</p>
-<a class="gold" href="<?=$root?>booking">Book a Pooja →</a></div>
+<a class="gold" href="<?=$root?>booking#book">Book a Pooja →</a></div>
 <img src="<?=$root?>images/snakegod.jpg" alt="Offerings in the sacred grove">
 </section>
 <?php include 'priests.php'; ?>

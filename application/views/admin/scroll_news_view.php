@@ -24,8 +24,8 @@
                             <h4><i class="fa fa-plus"></i>  Scroll News</h4>
                         </div>
                         <div class="col-md-6 text-right">
-                             <a href="<?= base_url().'admin/Slider/scroll_create'?>" class="btn btn-success pull-right marg-left10">
-                              <i class="fa fa-plus marg-right10"></i>Add New</a> 
+                             <?php if(admin_can('notices','add')): ?><a href="<?= base_url().'admin/Slider/scroll_create'?>" class="btn btn-success pull-right marg-left10">
+                              <i class="fa fa-plus marg-right10"></i>Add New</a><?php endif ?> 
                         </div>
                     </div>
                 </div>
@@ -49,12 +49,10 @@
                   <td><?=$key->scroll_news?></td>
 
                   <td>
-                    <a href="<?=base_url().'admin/slider/scroll_delete/'.$key->scroll_id.''?>">
-                    <button type="button" class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button>
-                  </a>
-                  <a href="<?=base_url().'admin/Slider/scroll_create/'.$key->scroll_id.''?>">
+                    <?php if(admin_can('notices','delete')): ?><form method="post" style="display:inline" action="<?=base_url().'admin/slider/scroll_delete/'.$key->scroll_id.''?>" onsubmit="return confirm('Delete this record?')"><input type="hidden" name="token" value="<?=panel_token()?>"><button aria-label="Delete" type="submit" class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button></form><?php endif ?>
+                  <?php if(admin_can('notices','edit')): ?><a href="<?=base_url().'admin/Slider/scroll_create/'.$key->scroll_id.''?>">
                     <button type="button" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></button>
-                  </a>
+                  </a><?php endif ?>
 
                 </tr>
               <?php $i++;} ?>

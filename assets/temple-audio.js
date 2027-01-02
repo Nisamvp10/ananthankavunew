@@ -22,7 +22,9 @@
     if (next.origin !== location.origin || next.pathname === location.pathname) return;
     try { sessionStorage.setItem(key+'.next',JSON.stringify({url:next.href,time:Date.now()})); } catch {}
   });
-  if (nav?.type === 'reload' || (!internal && nav?.type !== 'back_forward')) {
+  const gate = document.querySelector('.temple-entry');
+  let entering = !saved || nav?.type === 'reload' || (!internal && nav?.type !== 'back_forward');
+  if (entering) {
     saved = {intro:true,wanted:true,time:0,volume:saved?.volume || .48,muted:false};
   }
   const dock = button.closest('.sound-dock');
@@ -58,6 +60,7 @@
   let attempt = 0;
 
   function remember() {
+    if (entering) return;
     try {
       sessionStorage.setItem(key, JSON.stringify({
         intro, wanted, time: audio.currentTime, volume: audio.volume, muted: audio.muted
@@ -79,7 +82,7 @@
   }
 
   async function start() {
-    if (movie?.open || leaving) return;
+    if (entering || movie?.open || leaving) return;
     const id = ++attempt;
     wanted = true;
     blocked = failed = false;
@@ -96,12 +99,12 @@
   function selectTrack(time) {
     ++attempt;
     audio.preload = 'auto';
-    audio.autoplay = wanted && !suspended;
+    audio.autoplay = !entering && wanted && !suspended;
     audio.loop = !intro;
     audio.src = intro ? audio.dataset.intro : song;
     if (time > 0) audio.currentTime = time;
     render();
-    if (wanted && !suspended) start();
+    if (!entering && wanted && !suspended) start();
   }
 
   function beginSong() {
@@ -172,6 +175,7 @@
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     leaving = false;
+    if (entering) return;
     try { saved = JSON.parse(sessionStorage.getItem(key)); } catch {}
     if (saved) {
       intro = saved.intro;
@@ -190,5 +194,33 @@
   syncVolume();
   dock.hidden = false;
   button.hidden = false;
+  if (entering && gate?.showModal) {
+    gate.showModal();
+    let timer;
+    const enter = withSound => {
+      if (!entering) return;
+      clearTimeout(timer);
+      entering = false;
+      wanted = withSound;
+      // Keep play() in the button gesture, before the visual transition.
+      if (withSound) start();
+      remember();
+      gate.classList.add('departing');
+      const finish = () => {
+        gate.close();
+        document.querySelector('header .brand')?.focus({preventScroll:true});
+      };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+      else setTimeout(finish,550);
+    };
+    gate.querySelector('button').addEventListener('click', () => enter(true));
+    timer = setTimeout(() => enter(true), 3000);
+    gate.addEventListener('cancel', event => {
+      event.preventDefault();
+      enter(false);
+    });
+  } else {
+    entering = false;
+  }
   selectTrack(saved?.time || 0);
 })();

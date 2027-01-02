@@ -52,7 +52,7 @@
             <!-- form start -->
             <form role="form" action="<?=base_url().'admin/slider/scroll_insert'?>" enctype="multipart/form-data"  method="post" id="slider">
               <div class="box-body">
-               <input type="hidden" name="id" value="<?=$id?>">
+               <input type="hidden" name="token" value="<?=panel_token()?>"><input type="hidden" name="id" value="<?=$id?>">
                 <div class="form-group">
                   <label for="exampleInputFile" >Add scroll news</label>
                   <textarea name="scroll" style="height: 200px;width: 100%"><?=$scroll_news?></textarea> 

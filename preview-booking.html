@@ -3,9 +3,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="./images/sarppakav.png">
 <title>Book a Pooja · Ananthankavu Nagalakshmi Temple · Kodungoor, Kerala</title>
-<link rel="stylesheet" href="./css/temple.css">
-<script defer src="./assets/temple.js"></script>
+<link rel="stylesheet" href="./css/temple.css?v=entry3">
+<script defer src="./assets/temple.js?v=booking1"></script>
 </head><body class="inner">
+<dialog class="temple-entry" aria-labelledby="entry-name">
+<div class="entry-inner">
+<div class="entry-heading">
+<img src="./images/sarppakav.png" width="76" alt="Kerala Sarpakkavu Samrakshana Samithi">
+<h2 id="entry-name">AnanthanKavu <span>Naga Lakshmi Temple</span></h2>
+<div lang="ml" class="temple-script">അനന്തൻകാവ് നാഗലക്ഷ്മി ക്ഷേത്രം</div>
+</div>
+<div class="entry-action">
+<button type="button" class="gold" autofocus>Enter Temple <span aria-hidden="true">→</span></button>
+
+</div>
+</div>
+</dialog>
 <header><div class="wrap bar">
 <a class="brand" href="preview.html"><img src="./images/sarppakav.png" alt="Kerala Sarpakkavu Samrakshana Samithi logo">
 <div><b>Kerala Sarpakkavu Samrakshana Samithi</b>
@@ -14,9 +27,9 @@
 <nav id="links">
 <a href="preview.html">Home</a><a href="preview-about.html">About</a>
 <a href="preview-poojas.html">Poojas</a><a href="preview.html#gallery">Gallery</a>
-<a href="preview-booking.html">Booking</a><a href="preview-administration.html">Administration</a><a href="preview-contactus.html">Contact</a>
+<a href="preview-booking.html#book">Booking</a><a href="preview-administration.html">Administration</a><a href="preview-contactus.html">Contact</a>
 </nav>
-<a class="gold" href="preview-booking.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></svg> Book Pooja <span>→</span></a>
+<a class="gold" href="preview-booking.html#book"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></svg> Book Pooja <span>→</span></a>
 <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button>
 </div></header>
 <main>
@@ -34,7 +47,7 @@
 <div class="ornament"><img src="./images/lotus.webp" alt=""></div>
 </div></div>
 <div class="wrap content">
-<section class="columns booking">
+<section class="columns booking" id="book">
 <aside>
 <div class="eyebrow"><span class="temple-script" lang="ml">കാണിക്കയും വഴിപാടുകളും</span></div>
 <h2>Donations &amp; Offerings</h2>
@@ -43,14 +56,40 @@
 <p><a href="tel:+919847245103">+91 98472 45103</a></p>
 </aside>
 <form onsubmit="return false" class="panel" action="./ananthankavu/booking_detail" method="post" enctype="multipart/form-data">
-<p>Preview only · Bank and captcha details appear on the live form.</p><h3>Devotee details</h3>
+<div class="booking-start">
+<h3 lang="ml" class="temple-script">പൂജ തിരഞ്ഞെടുക്കുക</h3>
+<label>Pooja *<select name="pooja" required data-selected="">
+<option value="">Choose an offering</option>
+<option data-rate="Rs 30/-" value="Nurum Palum">Nurum Palum</option>
+<option data-rate="Rs 900/-" value="Nava Naga Puja">Nava Naga Puja</option>
+<option data-rate="Rs 800/-" value="Ashta Nag Puja">Ashta Nag Puja</option>
+<option data-rate="Rs 2000/-" value="Rahu Kethu Puja">Rahu Kethu Puja</option>
+<option data-rate="Rs 20000/- + Priest Dakshina  and vasthram" value="Gulikan Dosha Pariharam">Gulikan Dosha Pariharam</option>
+<option data-rate="Rs. 22000/- + Priest Dakshina, Vasthram." value="KaalaSarppa Dosha Pariharam">KaalaSarppa Dosha Pariharam</option>
+<option data-rate="35000/-+ Dakshina Vasthram" value="Ayurdosha pariharam.">Ayurdosha pariharam.</option>
+<option data-rate="22500 /- Rs Dakshina + Vasthram" value="NavaNag Puja + 9 uruli Nurum palum. Only on Nag Panchami">NavaNag Puja + 9 uruli Nurum palum. Only on Nag Panchami</option>
+<option data-rate="20000 Rs + Dakshina Vasthram" value="8 Uruli Nurum Palum  - for the Blessings of Ashta Nag">8 Uruli Nurum Palum  - for the Blessings of Ashta Nag</option>
+<option data-rate="Rs. 10" value="Archana">Archana</option>
+<option data-rate="27000 /-" value="Kundali Dosha pariharam">Kundali Dosha pariharam</option>
+<option data-rate="100/-" value="Naga Panchami puja">Naga Panchami puja</option>
+<option data-rate="50000/- for family. Special Offering&#039;s" value="Thattinmel Nurum Palum. Yearly once Special puja">Thattinmel Nurum Palum. Yearly once Special puja</option>
+<option value="__custom">Other · Enter a pooja name</option>
+</select></label>
+<label id="custom-offering" hidden>Pooja name *<input name="custom_pooja" maxlength="150"></label>
+<output class="booking-rate" aria-live="polite"></output>
+<label>Preferred date<input type="date" name="date" value=""></label>
+</div>
+<h3>Devotee details</h3>
 <div class="fields">
-<label>Name *<input name="name" autocomplete="name" required></label>
-<label>Email *<input type="email" name="email" autocomplete="email" required></label>
-<label>Age *<input name="age" inputmode="numeric" required></label>
-<label>Birth star *<input name="star" required></label>
-<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
-<label>Country<select name="country" autocomplete="country-name"><option value="">Select Country</option>
+<label>Name *<input name="name" autocomplete="name" value="" required></label>
+<label>Email *<input type="email" name="email" autocomplete="email" value="" required></label>
+<label>Age *<input name="age" inputmode="numeric" value="" required></label>
+<label>Birth star *<input name="star" value="" required></label>
+</div>
+<label>Phone<input type="tel" name="phone" autocomplete="tel" value=""></label>
+<details class="booking-extra" >
+<summary>Country, postal address &amp; message · Optional</summary>
+<label>Country<select name="country" autocomplete="country-name" data-selected=""><option value="">Select Country</option>
 <option value="Afghanistan">Afghanistan</option>
 <option value="Albania">Albania</option>
 <option value="Algeria">Algeria</option>
@@ -174,16 +213,12 @@
 <option value="Yeme">Yemen</option>
 <option value="Zimbabwe">Zimbabwe</option>
 </select></label>
-</div>
-<h3>Offering details</h3>
-<label>Pooja<input name="pooja" list="offerings" placeholder="Select or enter a pooja"></label>
-<datalist id="offerings"><option value="Nurum Palum "></option><option value="Nava Naga Puja"></option><option value="Ashta Nag Puja "></option><option value="Rahu Kethu Puja "></option><option value="Gulikan Dosha Pariharam "></option><option value="KaalaSarppa Dosha Pariharam "></option><option value="Ayurdosha pariharam. "></option><option value="NavaNag Puja + 9 uruli Nurum palum. Only on Nag Panchami "></option><option value="8 Uruli Nurum Palum  - for the Blessings of Ashta Nag"></option><option value="Archana"></option><option value="Kundali Dosha pariharam "></option><option value="Naga Panchami puja "></option><option value="Thattinmel Nurum Palum. Yearly once Special puja "></option></datalist>
-<label>Pooja date<input type="date" name="date"></label>
+<label>Address with PIN code<textarea name="address" autocomplete="street-address" rows="2"></textarea></label>
+<label>Message<textarea name="message" rows="2"></textarea></label>
+</details>
 <label>Payment receipt<input type="file" name="file" accept="image/jpeg,image/png,image/gif"></label>
-<label>Address with PIN code<textarea name="address" autocomplete="street-address" rows="3"></textarea></label>
-<label>Message<textarea name="message" rows="3"></textarea></label>
-<label for="captcha">Enter captcha *</label>
-<div class="captcha">Preview only<input id="captcha" name="captcha" required autocomplete="off"></div>
+<p>Preview only · Bank and captcha details appear on the live form.</p><label for="captcha">Enter captcha *</label>
+<div class="captcha">Preview only<input id="captcha" name="captcha" required autocomplete="off" autocapitalize="off"></div>
 <button class="gold" type="submit" disabled name="book_now" value="Submit">Submit booking →</button>
 </form>
 </section>
@@ -191,7 +226,7 @@
 <footer><div class="wrap">
 <div class="foot">
 <div><img class="seal" src="./images/sarppakav.png" alt="Samithi logo"><h3>Kerala Sarpakkavu Samrakshana Samithi</h3>AnanthanKavu Naga Lakshmi Temple<br>Kodungoor, Vazhoor P.O.<br>Kottayam, Kerala 686504</div>
-<div><h3>Temple</h3><a href="preview-about.html">About us</a><a href="preview-administration.html">Administration</a><a href="preview-poojas.html">Offerings &amp; prices</a><a href="preview-booking.html">Book a pooja</a></div>
+<div><h3>Temple</h3><a href="preview-about.html">About us</a><a href="preview-administration.html">Administration</a><a href="preview-poojas.html">Offerings &amp; prices</a><a href="preview-booking.html#book">Book a pooja</a></div>
 <div><h3>Contact us</h3><a href="tel:+919847245103">+91 98472 45103</a><a href="mailto:drdileepkumarkp@gmail.com">drdileepkumarkp@gmail.com</a><a href="https://wa.me/919847245103">WhatsApp ↗</a><a href="https://www.facebook.com/Ananthankavu/">Facebook ↗</a></div>
 </div>
 <div class="foot-extra">
@@ -200,12 +235,12 @@
 <audio id="temple-audio" data-intro="./assets/shankha.wav" controls preload="none" aria-label="Temple audio" src="./uploads/bg_audio.mp4"></audio></div>
 <iframe loading="lazy" title="Ananthankavu temple location" src="https://www.google.com/maps?q=Ananthankavu+Nagalakshmi+Temple+Kodungoor&amp;output=embed"></iframe>
 </div>
-<div class="copy">© 2026 Kerala Sarpakkavu Samrakshana Samithi · KTM - 421/2008 <a href="#">Back to top ↑</a></div>
+<div class="copy">© 2027 Kerala Sarpakkavu Samrakshana Samithi · KTM - 421/2008 <a href="#">Back to top ↑</a></div>
 </div></footer><div class="sound-dock" role="group" aria-label="Temple audio controls" hidden><button id="sound-toggle" type="button" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4v16l14-8z"/></svg>
 <span>Play sound</span></button>
 <button class="sound-mute" type="button" aria-label="Mute">
 <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="cross" d="M16 9l6 6m0-6l-6 6"/></svg>
 </button><input type="range" min="0" max="100" step="1" aria-label="Volume"></div>
-<script defer src="./assets/temple-audio.js?v=3"></script>
+<script defer src="./assets/temple-audio.js?v=6"></script>
 </body></html>

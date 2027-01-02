@@ -65,7 +65,7 @@ $id       = '';
                   <input type="text" class="form-control" name="pooja" value="<?=$pooja?>" placeholder="Enter Poojas">
                 </div>
                 <div class="form-group">
-                  <input type="hidden" class="form-control" name="id" value="<?=$id?>" >
+                  <input type="hidden" name="token" value="<?=panel_token()?>"><input type="hidden" name="id" value="<?=$id?>" >
                   <input type="text" class="form-control" name="amount" value="<?=$amount?>" placeholder="Amount">
                 </div>
                  <button type="submit" class="pull-right btn btn-default" id="sendEmail">Send
