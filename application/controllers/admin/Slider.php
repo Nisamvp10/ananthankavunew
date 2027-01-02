@@ -86,13 +86,13 @@ class Slider extends CI_Controller {
     			if(file_exists($dir."/uploads/".$imgpath)){
     				if(unlink($dir."/uploads/".$imgpath)){
     					$ids = $this->Common_model->delete('slider',array('slider_id' =>$id));
-    					$this->session->set_flashdata('xmsg' ,'Delete Success');
+    					if ($this->db->affected_rows()>0) $this->session->set_flashdata('xmsg','Deleted successfully.');
         				redirect('admin/slider');
     				}
     			}
     			else{
     					$this->Common_model->delete('slider',array('slider_id' =>$id));
-    					$this->session->set_flashdata('xmsg' ,'Delete Success');
+    					if ($this->db->affected_rows()>0) $this->session->set_flashdata('xmsg','Deleted successfully.');
         				redirect('admin/slider');
     			}
     			
@@ -156,7 +156,7 @@ class Slider extends CI_Controller {
     	if($id){
 
     		$this->Common_model->delete('scroll',array('scroll_id' => $id));
-    		$this->session->set_flashdata('xmsg','Delete Success');
+    		if ($this->db->affected_rows()>0) $this->session->set_flashdata('xmsg','Deleted successfully.');
     		redirect('admin/slider/scroll_views');
     	}
     }

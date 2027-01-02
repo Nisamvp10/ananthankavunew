@@ -1,139 +1,53 @@
-  <!-- Left side column. contains the logo and sidebar -->
-  <aside class="main-sidebar">
-    <!-- sidebar: style can be found in sidebar.less -->
-    <section class="sidebar">
-      <!-- Sidebar user panel -->
-      <div class="user-panel">
-        <div class="pull-left image">
-          <img src="<?php echo  base_url();?>assets/dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
-        </div>
-        <div class="pull-left info">
-          <p>Alexander Pierce</p>
-          <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
-        </div>
-      </div>
-      <!-- search form -->
-      <form action="#" method="get" class="sidebar-form">
-        <div class="input-group">
-          <input type="text" name="q" class="form-control" placeholder="Search...">
-          <span class="input-group-btn">
-                <button type="submit" name="search" id="search-btn" class="btn btn-flat"><i class="fa fa-search"></i>
-                </button>
-              </span>
-        </div>
-      </form>
-      <!-- /.search form -->
-      <!-- sidebar menu: : style can be found in sidebar.less -->
-      <ul class="sidebar-menu" data-widget="tree">
-        <li class="header">MAIN NAVIGATION</li>
-        <li><a href="<?=base_url()?>admin/videos"><i class="fa fa-video-camera"></i> <span>Temple Videos</span></a></li>
-        <li class="active treeview">
-          <a href="#">
-            <i class="fa fa-dashboard"></i> <span>Dashboard</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li class="active"><a href="<?=base_url().'admin/Common_controller'?>"><i class="fa fa-circle-o"></i> Dashboard</a></li>
-          </ul>
-        </li>
-        <li class="treeview">
-          <a href="#">
-            <i class="fa fa-dashboard"></i> <span>Poojas</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li class="active"><a href="<?=base_url().'admin/common_controller/poojas_create'?>"><i class="fa fa-circle-o"></i> Add Poojas</a></li>
-          </ul>
-        </li>
-         <li class="treeview">
-          <a href="#">
-            <i class="fa fa-dashboard"></i> <span>Account Details</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li class="active"><a href="<?=base_url().'admin/common_controller/bank'?>"><i class="fa fa-circle-o"></i> Add Bank</a></li>
-          </ul>
-        </li>
-        <li class="treeview">
-          <a href="#">
-            <i class="fa fa-dashboard"></i> <span>Slider</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li class="active"><a href="<?=base_url().'admin/Slider/slider_create'?>"><i class="fa fa-circle-o"></i>  Add slider</a></li>
-          </ul>
-        </li> 
-        <li class="treeview">
-          <a href="#">
-            <i class="fa fa-dashboard"></i> <span>SCroll</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li class="active"><a href="<?=base_url().'admin/Slider/scroll_create'?>"><i class="fa fa-circle-o"></i> Add Scroll News</a></li>
-          </ul>
-        </li>
-         <li class="treeview">
-          <a href="#">
-            <i class="fa fa-dashboard"></i> <span>Events</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li class="active"><a href="<?=base_url().'admin/Events/events_create'?>"><i class="fa fa-circle-o"></i> Add Events</a></li>
-          </ul>
-        </li>
-
-
-
-
-
-
-
-
-        <!--<li>
-          <a href="#">
-            <i class="fa fa-th"></i> <span>Widgets</span>
-            <span class="pull-right-container">
-              <small class="label pull-right bg-green">new</small>
-            </span>
-          </a>
-        </li>-->
-        <!--<li class="treeview">
-          <a href="#">
-            <i class="fa fa-folder"></i> <span>Examples</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li><a href="pages/examples/invoice.html"><i class="fa fa-circle-o"></i> Invoice</a></li>
-            <li><a href="pages/examples/profile.html"><i class="fa fa-circle-o"></i> Profile</a></li>
-            <li><a href="pages/examples/login.html"><i class="fa fa-circle-o"></i> Login</a></li>
-            <li><a href="pages/examples/register.html"><i class="fa fa-circle-o"></i> Register</a></li>
-            <li><a href="pages/examples/lockscreen.html"><i class="fa fa-circle-o"></i> Lockscreen</a></li>
-            <li><a href="pages/examples/404.html"><i class="fa fa-circle-o"></i> 404 Error</a></li>
-            <li><a href="pages/examples/500.html"><i class="fa fa-circle-o"></i> 500 Error</a></li>
-            <li><a href="pages/examples/blank.html"><i class="fa fa-circle-o"></i> Blank Page</a></li>
-            <li><a href="pages/examples/pace.html"><i class="fa fa-circle-o"></i> Pace Page</a></li>
-          </ul>
-        </li>-->
-       <!--  <li><a href="#"><i class="fa fa-circle-o text-aqua"></i> <span>Information</span></a></li> -->
-      </ul>
-    </section>
-    <!-- /.sidebar -->
-  </aside>
-
-
-
-  
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+$page=$page??'manage';
+$url=base_url().'admin/';
+$p=$url.'panel/';
+$e=static function($v){return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');};
+$menu=[
+    'bookings'=>['panel/index?state=all','calendar','Bookings'],
+    'features'=>['panel/features','th-large','Homepage features'],
+    'admins'=>['panel/admins','users','Users'],
+    'members'=>['members','id-card-o','Administrators'],
+    'poojas'=>['common_controller/poojas','list-alt','Poojas'],
+    'notices'=>['slider/scroll_views','bullhorn','Notices'],
+    'videos'=>['videos','play-circle-o','Videos'],
+    'events'=>['events','calendar','Events'],
+    'sliders'=>['slider','picture-o','Sliders'],
+    'bank'=>['common_controller/bank_details','university','Bank details']
+];
+if ($superAdmin) $menu['activity']=['panel/activity','history','Activity Log'];
+if ($canSettings) $menu['settings']=['panel/settings','cog','Settings'];
+if (!$superAdmin) $menu['admins'][2]='My account';
+$active=$page;
+if ($page==='manage') {
+    $method=$this->router->fetch_method();
+    $active=match(strtolower($this->router->fetch_class())){
+        'common_controller'=>strpos($method,'bank')!==false?'bank':'poojas',
+        'slider'=>strpos($method,'scroll')!==false?'notices':'sliders',
+        default=>strtolower($this->router->fetch_class())
+    };
+}
+?>
+<div class="workspace">
+<aside id="admin-nav" aria-label="Temple administration">
+<a aria-label="Dashboard" title="Dashboard" class="brand-link tw-flex tw-items-center tw-gap-3 tw-px-2" href="<?=$p?>">
+<img src="<?=base_url()?><?=$e($branding['logo'])?>" width="44" height="44" class="tw-object-contain" alt="">
+<span><strong class="tw-block tw-text-[16px]"><?=$e($branding['title'])?></strong><small><?=$e($branding['subtitle'])?></small></span>
+</a>
+<nav aria-label="Management" class="tw-flex tw-flex-col tw-gap-1">
+<?php foreach($menu as $section=>[$target,$icon,$label]): if(!admin_can($section)) continue; ?>
+<a aria-label="<?=$label?>" title="<?=$label?>" class="admin-link" href="<?=$url.$target?>" <?=$active===$section?'aria-current="page"':''?>>
+<i class="fa fa-<?=$icon?>" aria-hidden="true"></i><span><?=$label?></span></a>
+<?php endforeach ?>
+</nav>
+<a aria-label="Sign out" class="admin-link exit" href="<?=$url?>login/logout"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Sign out</span></a></aside>
+<div class="desk"><header class="row">
+<button class="icon pill" id="nav-toggle" type="button" aria-controls="admin-nav" aria-expanded="true" aria-label="Collapse sidebar"><i class="fa fa-angle-double-left" aria-hidden="true"></i></button>
+<?php foreach(['overview'=>['','Dashboard'],'bookings'=>['index?state=all','Bookings'],'admins'=>['admins',$superAdmin?'Users':'Account']] as $key=>[$route,$label]): if(!admin_can($key)) continue; ?>
+<a class="pill <?=$page===$key?'on':''?>" href="<?=$p.$route?>"><?=$label?></a>
+<?php endforeach ?>
+<?php if(admin_can("bookings")): ?><a class="icon" href="<?=$p?>index?state=all#search" aria-label="Search bookings"><i class="fa fa-search"></i></a><?php endif ?>
+<span class="grow"></span><a class="pill site" href="<?=base_url()?>">View site ↗</a>
+<a class="icon mark" title="<?=$e($this->session->user_name)?>" href="<?=$p?>admins"><?=$e(mb_strtoupper(mb_substr($this->session->user_name,0,1)))?></a>
+</header>

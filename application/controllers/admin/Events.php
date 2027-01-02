@@ -86,13 +86,13 @@ class Events extends CI_Controller {
     			if(file_exists($dir."/uploads/".$imgpath)){
     				if(unlink($dir."/uploads/".$imgpath)){
     					$ids = $this->Common_model->delete('events',array('event_id' =>$id));
-    					$this->session->set_flashdata('xmsg' ,'Delete Success');
+    					if ($this->db->affected_rows()>0) $this->session->set_flashdata('xmsg','Deleted successfully.');
         				redirect('admin/Events');
     				}
     			}
     			else{
     					$this->Common_model->delete('events',array('event_id' =>$id));
-    					$this->session->set_flashdata('xmsg' ,'Delete Success');
+    					if ($this->db->affected_rows()>0) $this->session->set_flashdata('xmsg','Deleted successfully.');
         				redirect('admin/Events');
     			}
     			

@@ -71,7 +71,7 @@
             <div class="box-body">
               <form action="<?=base_url().'admin/Common_controller/create_bank'?>" method="post" id="formdata">
                 <div class="form-group">
-                  <input type="hidden" class="form-control" name="id" value="<?=$id?>" >
+                  <input type="hidden" name="token" value="<?=panel_token()?>"><input type="hidden" name="id" value="<?=$id?>" >
                   <input type="text" class="form-control" name="name" value="<?=$name?>" placeholder="Enter Account Holder">
                 </div>
                  <div class="form-group">

@@ -24,8 +24,8 @@
                             <h4><i class="fa fa-plus"></i>  Poojas</h4>
                         </div>
                         <div class="col-md-6 text-right">
-                             <a href="<?= base_url().'admin/Common_controller/poojas_create'?>" class="btn btn-success pull-right marg-left10">
-                              <i class="fa fa-plus marg-right10"></i>Add New</a> 
+                             <?php if(admin_can('poojas','add')): ?><a href="<?= base_url().'admin/Common_controller/poojas_create'?>" class="btn btn-success pull-right marg-left10">
+                              <i class="fa fa-plus marg-right10"></i>Add New</a><?php endif ?> 
                         </div>
                     </div>
                 </div>
@@ -50,12 +50,10 @@
                   <td><?=$poojas->poojas_name?></td>
                   <td><?=$poojas->amount?></td>
                   <td>
-                    <a href="<?=base_url().'admin/Common_controller/delete/'.$poojas->pooja_id.''?>">
-                    <button type="button" class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button>
-                  </a>
-                  <a href="<?=base_url().'admin/Common_controller/poojas_create/'.$poojas->pooja_id.''?>">
+                    <?php if(admin_can('poojas','delete')): ?><form method="post" style="display:inline" action="<?=base_url().'admin/Common_controller/delete/'.$poojas->pooja_id.''?>" onsubmit="return confirm('Delete this record?')"><input type="hidden" name="token" value="<?=panel_token()?>"><button aria-label="Delete" type="submit" class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button></form><?php endif ?>
+                  <?php if(admin_can('poojas','edit')): ?><a href="<?=base_url().'admin/Common_controller/poojas_create/'.$poojas->pooja_id.''?>">
                     <button type="button" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></button>
-                  </a>
+                  </a><?php endif ?>
 
                 </tr>
               <?php $i++;} ?>

@@ -41,6 +41,7 @@ class Videos extends CI_Controller {
         if ($id && !$old) $this->finish('Card no longer exists.');
         if ($old && $this->input->post('remove')==='yes') {
             $this->db->delete(Temple_video_model::TABLE,['id'=>$id]);
+            if($this->db->affected_rows()>0) admin_event('Delete','Videos',$id,$old['title']);
             $this->finish('Card removed.');
         }
         $title=trim((string)$this->input->post('title'));

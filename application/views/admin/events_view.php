@@ -24,8 +24,8 @@
                             <h4><i class="fa fa-plus"></i>  Events</h4>
                         </div>
                         <div class="col-md-6 text-right">
-                             <a href="<?= base_url().'admin/Events/events_create'?>" class="btn btn-success pull-right marg-left10">
-                              <i class="fa fa-plus marg-right10"></i>Add New</a> 
+                             <?php if(admin_can('events','add')): ?><a href="<?= base_url().'admin/Events/events_create'?>" class="btn btn-success pull-right marg-left10">
+                              <i class="fa fa-plus marg-right10"></i>Add New</a><?php endif ?> 
                         </div>
                     </div>
                 </div>
@@ -48,12 +48,10 @@
                   <td><?=$i;?></td>
                   <td>  <img src="<?=base_url()?>uploads/<?=$key->path?>" style="width: 80px; height: 80px;"> </td>
                   <td>
-                    <a href="<?=base_url().'admin/Events/delete/'.$key->event_id.''?>">
-                    <button type="button" class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button>
-                  </a>
-                  <a href="<?=base_url().'admin/Events/events_create/'.$key->event_id.''?>">
+                    <?php if(admin_can('events','delete')): ?><form method="post" style="display:inline" action="<?=base_url().'admin/Events/delete/'.$key->event_id.''?>" onsubmit="return confirm('Delete this record?')"><input type="hidden" name="token" value="<?=panel_token()?>"><button aria-label="Delete" type="submit" class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button></form><?php endif ?>
+                  <?php if(admin_can('events','edit')): ?><a href="<?=base_url().'admin/Events/events_create/'.$key->event_id.''?>">
                     <button type="button" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></button>
-                  </a>
+                  </a><?php endif ?>
 
                 </tr>
               <?php $i++;} ?>

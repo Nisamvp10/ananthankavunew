@@ -13,12 +13,10 @@ class Common_controller extends CI_Controller {
         user_check();
 	}
 
-	public function index()
-	{
-		$result['data'] = $this->Common_model->getAlldata('booking_details','*','','booking_id');
-		$this->load->view('admin/booking_details',$result);
-	}
-	public function poojas_create($id = FALSE){
+	public function index(){
+        redirect('admin/panel');
+    }
+    public function poojas_create($id = FALSE){
 		if(empty($id)){
 			$this->load->view('admin/poojas_create');
 		}else{
@@ -80,7 +78,7 @@ class Common_controller extends CI_Controller {
 		if($id){
 			$dat = $this->Common_model->delete('pooja',array('pooja_id' => $id));
 			if($dat){
-				$this->session->set_flashdata('xmsg','Delete Success');
+				if ($this->db->affected_rows()>0) $this->session->set_flashdata('xmsg','Deleted successfully.');
 				redirect('admin/Common_controller/poojas');
 			}
 		}else{
@@ -145,7 +143,7 @@ class Common_controller extends CI_Controller {
 						'status'		 => 1
 
 						);
-				$id = $this->Common_model->update_data('bank',$data);
+				$id = $this->Common_model->update_data('bank',$data,['bank_id'=>$id]);
 
 				if($id){
 
@@ -169,32 +167,9 @@ class Common_controller extends CI_Controller {
 			$ids = $this->Common_model->delete('bank',array('bank_id' =>$id));
 			if($ids){
 
-				$this->session->set_flashdata('xmsg','Delete Success');
+				if ($this->db->affected_rows()>0) $this->session->set_flashdata('xmsg','Deleted successfully.');
 				redirect('admin/Common_controller/bank_details');
 			}
 		}
 	}
-	public function booking_delete($id = False){
-        if($id){
-
-            $data = $this->Common_model->getAlldata('booking_details','*',array('booking_id' => $id));
-            $path =  $data->path;
-
-            if(!empty($path)){
-            	$dir = getcwd();
-            	if(file_exists($dir . "/uploads/".$path)){
-            		if(unlink($dir."/uploads/".$path)){
-            			$this->Common_model->delete('booking_details',array('booking_id' => $id));
-            			$this->session->set_flashdata('xmsg' ,'Delete Success');
-            			redirect('admin/Common_controller/');
-            		}
-            	}
-            }else{
-            	$this->Common_model->delete('booking_details',array('booking_id' => $id));
-            	$this->session->set_flashdata('xmsg' ,'Delete Success');
-            	redirect('admin/Common_controller/');
-            }
-        }
-    }
-
 }

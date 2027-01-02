@@ -6,6 +6,8 @@ class Poojas extends CI_Controller {
 	function __construct(){
 
 		parent::__construct();
+        $this->load->model('Site_settings','publicSettings');
+        $this->load->vars(['site'=>html_escape($this->publicSettings->values())]);
         $this->load->helper('form');
         $this->load->helper('url');
         $this->load->library('form_validation');

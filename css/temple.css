@@ -64,7 +64,7 @@ h3{font-size:26px}
 dialog{padding:0;background:#071407;border:1px solid var(--line);border-radius:16px;color:white}
 dialog::backdrop{background:#000d}
 dialog img{display:block;max-width:90vw;max-height:78vh;margin:auto}
-dialog button{font-size:26px;width:50px;background:#051407db;border-radius:50%}
+dialog:not(.temple-entry) button{font-size:26px;width:50px;background:#051407db;border-radius:50%}
 [data-close]{position:absolute;right:4px;top:4px}
 .cta{padding:3% 5%;background:linear-gradient(100deg,#203711,#0b200b)}
 .cta h2{font-size:clamp(26px,3vw,42px)}
@@ -392,4 +392,57 @@ footer:has(#temple-audio){padding-bottom:84px}
 }
 @media(max-width:760px){
  .grove{background-position:79% center}
+}
+
+/* Temple entrance */
+html:has(.temple-entry[open]){overflow:hidden}
+.temple-entry{
+ position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+ border:0;border-radius:0;background:#041109;color:#fff9e7;transition:opacity .5s;
+}
+.temple-entry::backdrop{background:transparent}
+.temple-entry.departing{opacity:0;pointer-events:none}
+.entry-inner{
+ min-height:100%;position:relative;isolation:isolate;overflow:hidden;
+ display:flex;align-items:center;justify-content:space-between;flex-direction:column;
+ text-align:center;padding:clamp(20px,4vh,54px) 14px max(7vh,env(safe-area-inset-bottom));
+ gap:clamp(100px,32vh,500px);background:radial-gradient(ellipse at 50% 46%,#63400f 0%,#112811 46%,#021008 90%);
+}
+.entry-inner::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:url(../images/gopuram.png) center bottom / auto 78vh no-repeat;
+ mask-image:radial-gradient(ellipse 39vh 45vh at 50% 65%,#000 32%,transparent 95%);
+}
+.entry-inner::after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(0deg,#031007 0%,#031007da 11%,transparent 34%,transparent 60%,#04140796 80%,#031107 100%);
+}
+.entry-heading img{width:clamp(60px,10vh,94px);height:auto;filter:drop-shadow(0 0 16px #ffcc532e)}
+.entry-heading h2{font-size:clamp(32px,4.1vw,76px);margin:6px 0 10px;text-shadow:0 2px 14px #000}
+.entry-heading h2 span{color:var(--gold)}
+.entry-heading .temple-script{color:#fff0ce;text-shadow:0 1px 6px #000;font-size:clamp(16px,2.6vh,27px)}
+.entry-action .gold{width:auto;white-space:nowrap;font-size:18px;min-height:56px;padding:0 36px;box-shadow:0 0 38px #ffbd3338}
+
+.temple-entry:not([open]){display:none}
+@media(max-width:700px){.entry-heading h2 span{display:block;font-size:.93em;margin-top:4px}.entry-heading h2{font-size:clamp(28px,8.8vw,45px)}}
+@media(max-height:560px){.entry-inner{gap:60px;padding-block:10px}.entry-heading img{width:44px}.entry-heading h2{font-size:24px}.entry-heading h2 span{display:inline}.entry-action .gold{min-height:42px}}
+.entry-action .gold:focus-visible{outline:2px solid #ffe19a;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.temple-entry{transition:none}}
+.booking-start,.booking-extra{border-bottom:1px solid var(--line);margin-bottom:18px}
+.booking-start h3{font-size:24px;margin-top:0}
+.booking [hidden]{display:none}
+.booking-rate:not(:empty){display:block;color:var(--gold);margin:-4px 0 14px;overflow-wrap:anywhere}
+.booking-extra summary{cursor:pointer;color:var(--gold);padding:5px 0 18px}
+.booking .captcha{margin-top:8px}
+.booking .fields{display:grid;grid-template-columns:1fr 1fr}
+.booking input[type=date]{min-height:46px}
+.booking form[data-busy] button{opacity:.7;cursor:wait}
+@media(max-width:760px){
+ .wrap .booking{margin-top:20px}
+ .booking form.panel{padding:16px}
+ .booking .fields label:nth-child(-n+2){grid-column:1/-1}
+ .booking .fields{gap:0 10px}
+ .booking label{margin-bottom:11px}
+ .booking :is(input,select){padding:10px}
+ .booking aside{order:0}
 }

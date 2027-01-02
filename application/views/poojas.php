@@ -8,7 +8,7 @@
 <?php foreach ($poojas as $item): ?>
 <tr><td><?=htmlspecialchars($item->poojas_name,ENT_QUOTES,'UTF-8')?></td>
 <td><?=htmlspecialchars($item->amount,ENT_QUOTES,'UTF-8')?></td>
-<td><a class="outline" href="<?=$root?>booking?pooja=<?=rawurlencode($item->poojas_name)?>" aria-label="Book <?=htmlspecialchars($item->poojas_name,ENT_QUOTES,'UTF-8')?>">Book →</a></td></tr>
+<td><a class="outline" href="<?=$root?>booking?pooja=<?=rawurlencode($item->poojas_name)?>#book" aria-label="Book <?=htmlspecialchars($item->poojas_name,ENT_QUOTES,'UTF-8')?>">Book →</a></td></tr>
 <?php endforeach ?>
 </tbody></table>
 <?php else: ?><p>Please <a href="<?=$root?>contactus">contact the temple</a> for the current offerings and prices.</p><?php endif ?>
@@ -21,7 +21,7 @@
 ['8 Uruli Noorum Paalum','This major offering honours Naga Lakshmi and the eight Ashta Nagas — Ananthan, Vasuki, Thakshakan, Karkkotakan, Pathman, Maha Pathman, Gulikan (Manni) and Shankha Pallan.']
 ] as $i=>[$name,$description]): ?>
 <article class="rite"><img loading="lazy" src="<?=$root?>images/pooja<?=$i+1?>.jpg" alt="<?=$name?>">
-<div><h3><?=$name?></h3><p><?=$description?></p><a class="outline" href="<?=$root?>booking?pooja=<?=rawurlencode($name)?>">Book now →</a></div></article>
+<div><h3><?=$name?></h3><p><?=$description?></p><a class="outline" href="<?=$root?>booking?pooja=<?=rawurlencode($name)?>#book">Book now →</a></div></article>
 <?php endforeach ?>
 </section>
 <?php include 'footer.php'; ?>

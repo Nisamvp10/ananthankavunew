@@ -32,8 +32,9 @@ class Temple_video_model extends CI_Model {
     }
 
     public function saveCard($id,$row) {
-        if ($id) return $this->db->where('id',$id)->update(self::TABLE,$row);
-        return $this->db->insert(self::TABLE,$row);
+        $ok=$id?$this->db->where('id',$id)->update(self::TABLE,$row):$this->db->insert(self::TABLE,$row);
+        if($ok && $this->db->affected_rows()>0) admin_event($id?'Edit':'Add','Videos',$id?:$this->db->insert_id(),$row['title']);
+        return $ok;
     }
 
     public static function normalize($link) {

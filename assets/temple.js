@@ -3,7 +3,7 @@ const nav = document.querySelector('nav');
 function toggleMenu(open) {
   nav.classList.toggle('open',open);
   menu.setAttribute('aria-expanded', String(open));
-  menu.textContent = open ? 'Ã—' : 'â˜°';
+  menu.textContent = open ? '×' : '☰';
 }
 menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
 document.addEventListener('click', e => {
@@ -46,8 +46,51 @@ if (viewer?.showModal) {
     if (e.key === 'ArrowRight') show(current+1);
   };
 }
-const field = document.querySelector('input[name=pooja]');
-if (field && !field.value) field.value = new URLSearchParams(location.search).get('pooja') || '';
+const bookingForm = document.querySelector('.booking form');
+if (bookingForm) {
+  const picker = bookingForm.elements.pooja;
+  const custom = bookingForm.elements.custom_pooja;
+  const country = bookingForm.elements.country;
+  const rate = bookingForm.querySelector('.booking-rate');
+  const requested = (picker.dataset.selected || new URLSearchParams(location.search).get('pooja') || '').trim();
+  const aliases = {
+    'Kala Sarppa Dosha Pariharam': /^kaala?\s*sarppa dosha pariharam$/i,
+    '8 Uruli Noorum Paalum': /^8 uruli nurum palum\b/i
+  };
+  if (requested) {
+    const choice = [...picker.options].find(o => o.value === requested ||
+      (Object.prototype.hasOwnProperty.call(aliases,requested) && aliases[requested].test(o.value)));
+    picker.value = choice ? choice.value : '__custom';
+    if (!choice) custom.value = requested;
+  }
+  if (country.dataset.selected) country.value = country.dataset.selected;
+  function updateRate() {
+    const manual = picker.value === '__custom';
+    custom.parentElement.hidden = !manual;
+    custom.disabled = !manual;
+    custom.required = manual;
+    const amount = picker.selectedOptions[0]?.dataset.rate;
+    rate.textContent = amount ? picker.value + ' · ' + amount :
+      manual ? 'Please confirm the rate with the temple.' : '';
+  }
+  picker.addEventListener('change',updateRate);
+  updateRate();
+  const send = bookingForm.querySelector('[type=submit]');
+  if (!send.disabled) {
+    bookingForm.addEventListener('submit', event => {
+      if (bookingForm.dataset.busy) { event.preventDefault(); return; }
+      bookingForm.dataset.busy = '1';
+      try { sessionStorage.setItem('ananthankavu.sound.v1.next', JSON.stringify({
+        url:location.origin + location.pathname + '#book',time:Date.now()
+      })); } catch {}
+      send.textContent = 'Submitting…';
+    });
+    window.addEventListener('pageshow', () => {
+      delete bookingForm.dataset.busy;
+      send.textContent = 'Submit booking →';
+    });
+  }
+}
 document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el => el.setAttribute('aria-label',el.placeholder));
 document.querySelectorAll('[data-dismiss=alert]').forEach(el => el.onclick = e => {
   e.preventDefault();
