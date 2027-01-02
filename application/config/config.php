@@ -23,7 +23,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = 'https://ananthankavu.com/';
+$config['base_url'] = 'https://ananthankavu.com/new';
 if (isset($_SERVER['HTTP_HOST']) && preg_match('/^(localhost|127[.]0[.]0[.]1)(:[0-9]+)?$/D', $_SERVER['HTTP_HOST'])) {
     $config['base_url'] = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://')
         . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/';

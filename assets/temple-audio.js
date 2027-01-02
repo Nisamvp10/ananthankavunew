@@ -23,7 +23,7 @@
     try { sessionStorage.setItem(key+'.next',JSON.stringify({url:next.href,time:Date.now()})); } catch {}
   });
   if (nav?.type === 'reload' || (!internal && nav?.type !== 'back_forward')) {
-    saved = {intro:true,wanted:true,time:0,volume:saved?.volume,muted:saved?.muted};
+    saved = {intro:true,wanted:true,time:0,volume:saved?.volume || .48,muted:false};
   }
   const dock = button.closest('.sound-dock');
   const slider = dock.querySelector('input');
@@ -95,6 +95,8 @@
 
   function selectTrack(time) {
     ++attempt;
+    audio.preload = 'auto';
+    audio.autoplay = wanted && !suspended;
     audio.loop = !intro;
     audio.src = intro ? audio.dataset.intro : song;
     if (time > 0) audio.currentTime = time;
@@ -121,6 +123,7 @@
   audio.addEventListener('pause', () => {
     if (!audio.paused || audio.ended || suspended || leaving || audio.error) return;
     wanted = false;
+    audio.autoplay = false;
     ++attempt;
     render();
     remember();
@@ -128,15 +131,22 @@
   button.addEventListener('click', () => {
     if (failed) { wanted = true; selectTrack(0); }
     else if (audio.paused) start();
-    else { wanted = false; audio.pause(); }
+    else { wanted = false; audio.autoplay = false; audio.pause(); }
     render();
   });
-  // A browser may require a real user interaction before the first audible play.
-  document.addEventListener('click', event => {
-    if (!blocked || !wanted || !event.isTrusted || movie?.open ||
-        event.target.closest('button,a,audio,input,textarea,select,dialog')) return;
+  // Retry only on a genuine activation, never after an explicit pause or mute.
+  function activate(event) {
+    if (!event.isTrusted || !wanted || !blocked || suspended || leaving ||
+        movie?.open || audio.muted || !audio.volume || !audio.paused) return;
+    if (event.target.closest?.('.sound-dock,audio,video,dialog,[data-video]')) return;
+    if (event.type === 'keydown' && (event.repeat || event.ctrlKey || event.metaKey ||
+        event.altKey || ['Escape','Shift','Control','Alt','Meta'].includes(event.key))) return;
+    if (event.type === 'pointerup' && event.button !== 0) return;
     start();
-  });
+  }
+  for (const type of ['pointerup','touchend','click','keydown']) {
+    document.addEventListener(type,activate,{capture:true,passive:true});
+  }
   if (movie) {
     document.querySelectorAll('.film[data-video]').forEach(card => {
       card.addEventListener('click', () => {
@@ -173,6 +183,7 @@
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !leaving) remember();
+    if (!document.hidden && wanted && blocked && !suspended && audio.paused) start();
   });
   audio.volume = saved?.volume ?? .48;
   audio.muted = saved?.muted ?? false;
